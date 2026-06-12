@@ -1,0 +1,28 @@
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+import { Category } from "../../../shared/models/category.model";
+
+@Injectable({
+   providedIn: 'root' 
+})
+export class CategoryService {
+    private apiUrl = 'http://localhost:8080/categories';
+    constructor(private http: HttpClient){}
+    // Récupérer toutes les catégories pour nos listes déroulantes ou tableaux
+  getCategorys(): Observable<Category[]> {
+    return this.http.get<Category[]>(this.apiUrl);
+  }
+  getCategoryById(id: number): Observable<Category> {
+    return this.http.get<Category>(`${this.apiUrl}/${id}`);
+  }
+  createCategory(category:Category): Observable<Category[]> {
+    return this.http.post<Category[]>(this.apiUrl, category);
+  }
+  updateCategory(id: number, category: Category): Observable<Category> {
+    return this.http.put<Category>(`${this.apiUrl}/${id}`, category);
+  }
+  deleteCategory(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/${id}`);
+}
+}

@@ -1,0 +1,41 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+  <h2>📦 Liste des Produits en Stock</h2>
+  <button routerLink="/products/new" style="background-color: #3498db; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px;">
+    ➕ Ajouter un produit
+  </button>
+</div>
+
+<table style="width: 100%; border-collapse: collapse; margin-top: 15px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-family: Arial, sans-serif;">
+  <thead>
+    <tr style="background-color: #34495e; color: white; text-align: left;">
+      <th style="padding: 12px;">ID</th>
+      <th style="padding: 12px;">Nom</th>
+      <th style="padding: 12px;">Description</th>
+      <th style="padding: 12px;">Prix (DH)</th>
+      <th style="padding: 12px;">Stock</th>
+      <th style="padding: 12px; text-align: center;">Actions</th> </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of products" style="border-bottom: 1px solid #ddd;">
+      <td style="padding: 12px;">{{ p.id }}</td>
+      <td style="padding: 12px; font-weight: bold;">{{ p.name }}</td>
+      <td style="padding: 12px;">{{ p.description }}</td>
+      <td style="padding: 12px;">{{ p.price }} DH</td>
+      <td style="padding: 12px;">{{ p.stockQty }}</td>
+      
+      <td style="padding: 12px; display: flex; justify-content: center; align-items: center; gap: 8px;">
+        
+        <button [routerLink]="['/products/edit', p.id]" 
+                style="background-color: #f39c12; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 5px; ">
+          📝 Modifier
+        </button>
+
+        <button (click)="deleteProduct(p.id)"
+        style="background-color: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+          🗑️ Supprimer
+        </button>
+
+      </td>
+    </tr>
+  </tbody>
+</table>
